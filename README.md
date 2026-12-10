@@ -25,9 +25,11 @@ AI Hub 대화 JSON ─▶ 1_json_csv ─▶ 2_split_data ─▶ 3_train_bert ─
 
 ## 실행 방법
 Google Colab 기준으로 작성했습니다 (Google Drive의 `finalProject` 폴더 사용).
+- **데이터 준비**: AI Hub에서 텍스트 윤리검증 데이터를 받아 대화 파일 `talksets-train-1_aihub.json` ~ `talksets-train-5_aihub.json`을 `1_json_csv.py`와 같은 폴더에 둡니다.
+  1단계를 실행하면 `hate_speech_dataset.csv`가 만들어지고, 2단계가 이를 `data/train.csv`, `data/val.csv`로 나눕니다.
 - 1~3단계를 차례로 실행하면 `finetuned_bert/`에 모델이 저장됩니다.
 - 4단계를 실행하려면 `refine_with_gpt()` 안의 `openai.api_key`에 자신의 키를 넣어야 합니다.
 
 ## 포함하지 않은 것
 - 학습된 모델 가중치(약 440MB)는 용량 때문에 올리지 않았습니다. `finetuned_bert/config.json`과 루트의 토크나이저 파일만 있습니다.
-- 원본 AI Hub JSON은 올리지 않았고, 가공한 CSV(`hate_speech_dataset.csv`, `finalProject/data/`)만 있습니다.
+- AI Hub 데이터는 재배포할 수 없어서 원본 JSON과 가공한 CSV 모두 올리지 않았습니다. 위의 데이터 준비 방법대로 직접 받아서 만들 수 있습니다.
